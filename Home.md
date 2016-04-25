@@ -4,7 +4,7 @@ SCIM 2.0 is an IETF standard that defines an extensible schema mechanism and RES
 
 ## Documentation
 
-* [Making SCIM requests](../Making-SCIM-requests)
+* [Making SCIM requests](Making-SCIM-requests)
 * [Working with SCIM resources]()
 * [Working with SCIM Paths]()
 
