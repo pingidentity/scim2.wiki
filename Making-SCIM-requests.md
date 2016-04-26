@@ -85,6 +85,8 @@ GenericScimResource scimUser =
   .invoke(GenericScimResource.class);
 ```
 
+This is a pattern in the `ScimService` class. For each request type, at least one method is provided that returns a `RequestBuilder` with the same fluent API.
+
 # Creating with POST
 To create a SCIM resource, first create an instance of `GenericScimResource` or `BaseScimResource`, and provide it to one of the `create(…)` methods, along with the desired resource type endpoint.
 
@@ -126,12 +128,134 @@ scimClient.replace(userResource);
 Note that a URI or unique ID did not have to be specified when performing the replace, because that information is already available in the `UserResource` object.
 
 # Updating with PATCH
+If the SCIM service provider supports partial modifications using PATCH, then you can use the `modifyRequest(…)` methods. These provide a powerful and expressive means of making specific changes to a SCIM resource.
+
+Fundamentally, a PATCH request consists of one or more _operations_ (add, replace, or remove), a _path_ specifying the target attribute, and the _value_ to set. [Paths](working-with-scim-paths) can be as simple as attribute names or can include _filters_ that select one or more attributes. Values can be expressed as a Jackson `JsonNode` or as one of several basic types, such as strings, integers, booleans, dates, or URIs.
+
+The following examples of using PATCH are not exhaustive.
+
+To replace a single-valued attribute:
+
+```java
+scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+    .replaceValue("displayName", "Joe Public")
+    .invoke(UserResource.class);
+
+// Or:
+scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+    .addOperation(PatchOperation.replace("displayName", "Joe Public"))
+    .invoke(UserResource.class);
+
+// Or:
+scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+    .addOperation(PatchOperation.replace("displayName",
+                                         JsonUtils.valueToNode("Joe Public")))
+    .invoke(UserResource.class);
+
+// Or:
+scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+    .addOperation(PatchOperation.replace("displayName",
+                                         TextNode.valueOf("Joe Public")))
+    .invoke(UserResource.class);
+```
+
+To replace a single-valued complex attribute:
+
+```java
+Name name = new Name();
+name.setGivenName("Joseph");
+name.setFamilyName("Public");
+scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+    .replaceValue("name", name)
+    .invoke(UserResource.class);
+
+// Or:
+scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+    .addOperation(PatchOperation.replace(Path.fromString("name"),
+                                         JsonUtils.valueToNode(name)))
+    .invoke(UserResource.class);
+```
+
+To replace a sub-attribute:
+
+```java
+scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+    .replaceValue("name.givenName", "Joe")
+    .invoke(UserResource.class);
+```
+
+To add members to a multivalued attribute:
+
+```java
+Email email1 = new Email();
+email1.setType("work");
+email1.setPrimary(false);
+email1.setValue("joe.public@work.com");
+
+Email email2 = new Email();
+email2.setType("other");
+email2.setPrimary(false);
+email2.setValue("joe.public@gmail.com");
+
+scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+    .addValues("emails", email1, email2)
+    .invoke(UserResource.class);
+
+// Or:
+List<Email> emails = 
+  new ArrayList<Email>(Arrays.asList(email1, email2));
+scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+    .addOperation(PatchOperation.add(Path.fromString("emails"),
+                                     JsonUtils.valueToNode(emails)))
+    .invoke(UserResource.class);
+```
+
+To remove an attribute:
+
+```java
+// Single-valued attribute
+scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+    .removeValues("displayName")
+    .invoke(UserResource.class);
+
+// Multivalued attribute; removes all members
+scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+    .removeValues("emails")
+    .invoke(UserResource.class);
+```
+
+Multiple operations may be provided in a single PATCH request:
+
+```java
+scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+    .replaceValue("displayName", "Joe Public")
+    .replaceValue("active", false)
+    .invoke(UserResource.class);
+```
+
+A path for a multivalued attribute can even include a filter, which will cause the modification to be applied to the matching member attribute(s):
+
+```java
+Email newEmail = new Email();
+newEmail.setType("other");
+newEmail.setPrimary(false);
+newEmail.setValue("joe.public@yahoo.com");
+
+Filter filter =
+    Filter.hasComplexValue("emails",
+                           Filter.eq("value", "joe.public@hotmail.com"));
+// If path doesn't match, a BadRequestException will be thrown
+scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+    .replaceValue(filter.toString(), newEmail)
+    .invoke(UserResource.class);
+```
+
 # Deleting
 # Searching
 ## Search filters
 ## Paging search results
 # Specifying attributes to include or exclude
-Not all clients may need or want to retrieve the full contents of a SCIM resource. For example, a help desk application may need to view a complete representation of a user, but an online ordering application may only need the user's name, address, phone number, and email address. This could be handled at the authorization level — by using OAuth 2 scopes to constrain the data available to an application in the first place — but a client may also specify which attributes to retrieve or which attributes to _not_ retrieve.
+Not all clients may need or want to retrieve the full contents of a SCIM resource. For example, a help desk application may need to view a complete representation of a user, but an online ordering application may only need the user's name, address, phone number, and email address. This could be handled at the authorization level — for example, by using OAuth 2 scopes to constrain the data available to an application in the first place — but a client may also specify which attributes to retrieve or which attributes to _not_ retrieve.
 
 This is done through the SCIM 2 SDK by calling a request method that returns a `RequestBuilder` with the `attributes(String…)` method or the `excludeAttributes(String…)` method.
 
