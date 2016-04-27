@@ -73,7 +73,8 @@ To retrieve a resource by resource type and unique ID:
 
 ```java
 GenericScimResource scimUser =
-  scimClient.retrieve("Users", "2819c223-7f76-453a-919d-413861904646", GenericScimResource.class);
+  scimClient.retrieve("Users", "2819c223-7f76-453a-919d-413861904646", 
+  GenericScimResource.class);
 ```
 
 You can also call the `retrieveRequest(…)` method to obtain a `ResourceRequestBuilder`, which allows you to modify the request using a fluent API. The `invoke(…)` method is called to build and submit the request. For example:
@@ -116,7 +117,8 @@ The following example retrieves a resource, performs an in-memory modification, 
 
 ```java
 UserResource userResource = 
-    scimClient.retrieve("Users", "2819c223-7f76-453a-919d-413861904646", UserResource.class);
+    scimClient.retrieve("Users", "2819c223-7f76-453a-919d-413861904646", 
+    UserResource.class);
     
 Email newEmail = userResource.getEmails().get(0);
 newEmail.setValue("joe@example.com");
@@ -251,6 +253,26 @@ scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
 ```
 
 # Deleting
+Deleting a resource is fairly straightforward. A delete method returns no value.
+
+```java
+scimClient.delete("Users", "2819c223-7f76-453a-919d-413861904646");
+
+// If you have a resource instance
+UserResource userResource =
+    scimClient.retrieve("Users", "2819c223-7f76-453a-919d-413861904646",
+                        UserResource.class);
+scimClient.delete(userResource);
+```
+
+If you need to customize the request, you can use the `deleteRequest(…)` method to get a `RequestBuilder`, then use its fluent API to adjust the request before calling `invoke()`.
+
+```java
+scimClient.deleteRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+    .header("X-Custom-Header", "custom-header-value")
+    .invoke();
+```
+
 # Searching
 ## Search filters
 ## Paging search results
@@ -265,7 +287,7 @@ For example, the following would retrieve a user with only the _name_ and _email
 scimClient.retrieveRequest("Users", "2819c223-7f76-453a-919d-413861904646")
   .attributes("name", "emails")
   .invoke(GenericScimResource.class);
-````
+```
 
 And the following would a retrieve a user, returning all available attributes except the _name_ and _emails_ attributes:
 
@@ -273,6 +295,6 @@ And the following would a retrieve a user, returning all available attributes ex
 scimClient.retrieveRequest("Users", "2819c223-7f76-453a-919d-413861904646")
   .excludedAttributes("name", "emails")
   .invoke(GenericScimResource.class);
-````
+```
 
 Note that some attributes are _always_ returned. This is determined by the schema and therefore varies, but you should at least expect the _id_ and _meta_ attributes to always be present.
