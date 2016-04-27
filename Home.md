@@ -1,12 +1,33 @@
 # UnboundID SCIM 2 SDK for Java
 
-SCIM 2.0 is an IETF standard that defines an extensible schema mechanism and REST API for managing users or other types of data. The UnboundID SCIM 2 SDK provides a simple yet powerful API for developing SCIM 2 applications with Java or other JVM languages.
+SCIM 2.0 is an IETF standard that defines an extensible schema mechanism and REST API for managing users or other types of data. The UnboundID SCIM 2 SDK provides a simple yet powerful API for developing SCIM 2 applications and servers with Java or other JVM languages.
+
+## Why use the UnboundID SCIM 2 SDK?
+
+The SCIM 2 protocol is a resource-based HTTP API, and is therefore reasonably technology-agnostic; it should be possible to interoperate with a SCIM 2 service provider using any programming language or HTTP toolkit. If you're a Java developer, however, the SCIM 2 SDK provides some compelling benefits. For example, it:
+
+* Handles the details of making SCIM requests with a fluent requests API, including SCIM's sometimes intricate PATCH format.
+* Accommodates varying styles for working with the SCIM resources that are returned by SCIM service providers.
+* Provides useful utility methods for selecting data from JSON objects.
 
 ## Documentation
+A SCIM client developer will be concerned with three topics: requests, responses, and attribute paths. These are discussed in the following articles:
 
 * [Making SCIM requests](Making-SCIM-requests)
 * [Working with SCIM resources](Working-with-SCIM-resources)
 * [Working with SCIM Paths](Working-with-SCIM-paths)
+
+This wiki is intended as a complement to the SCIM 2 SDK Javadocs.
+
+* [scim2-sdk-client](http://www.javadoc.io/doc/com.unboundid.product.scim2/scim2-sdk-client)
+* [scim2-ubid-extensions](http://www.javadoc.io/doc/com.unboundid.product.scim2/scim2-ubid-extensions)
+* [scim2-sdk-server](http://www.javadoc.io/doc/com.unboundid.product.scim2/scim2-sdk-server)
+* [scim2-sdk-common](http://www.javadoc.io/doc/com.unboundid.product.scim2/scim2-sdk-common)
+
+If you are unfamiliar with SCIM 2.0, you are encouraged to refer to the specifications. They're easy reads.
+
+* [RFC 7643, SCIM 2.0 Core Schema](https://tools.ietf.org/html/rfc7643)
+* [RFC 7644, SCIM 2.0 Protocol](https://tools.ietf.org/html/rfc7644)
 
 ## Prerequisites
 
@@ -40,8 +61,3 @@ You may also download SCIM 2 SDK builds from the [Releases](https://github.com/U
 
 ## License
 The SCIM 2 SDK is LGPL-licensed. See the [LICENSE](https://github.com/UnboundID/scim2/blob/master/LICENSE) file for more info.
-
-## References
-
-* [RFC 7643, SCIM 2.0 Core Schema](https://tools.ietf.org/html/rfc7643)
-* [RFC 7644, SCIM 2.0 Protocol](https://tools.ietf.org/html/rfc7644)
