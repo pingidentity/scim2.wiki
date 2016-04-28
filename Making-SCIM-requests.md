@@ -36,8 +36,7 @@ WebTarget target =
 ScimService scimClient = new ScimService(target);
 ```
 
-`ScimService` supports making all SCIM request types (resource retrieval, searches, resource creation, resource replacement, resource modification, and resource deletion), and it provides a few different ways to do each. These are described below.
-
+`ScimService` supports making all SCIM request types (resource retrieval, searches, resource creation, resource replacement, resource modification, and resource deletion), and it provides a few different ways to do each. This is described below.
 # Resource URIs and resource IDs
 SCIM resources can be identified by either a URI or the combination of a SCIM resource type endpoint and a unique resource identifier.
 
@@ -98,14 +97,14 @@ The following example uses the `UserResource` class, which is a concrete impleme
 UserResource userResource = new UserResource();
 userResource.setUserName("user.1");
 userResource.setPassword("secret");
-Name name = new Name();
-name.setGivenName("Joe");
-name.setFamilyName("Public");
+Name name = new Name()
+    .setGivenName("Joe")
+    .setFamilyName("Public");
 userResource.setName(name);
-Email email = new Email();
-email.setType("home");
-email.setPrimary(true);
-email.setValue("joe.public@example.com");
+Email email = new Email()
+    .setType("home")
+    .setPrimary(true)
+    .setValue("joe.public@example.com");
 userResource.setEmails(Collections.singletonList(email));
 
 userResource = scimClient.create("Users", userResource);
@@ -165,9 +164,9 @@ scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
 To replace a single-valued complex attribute:
 
 ```java
-Name name = new Name();
-name.setGivenName("Joseph");
-name.setFamilyName("Public");
+Name name = new Name()
+    .setGivenName("Joseph")
+    .setFamilyName("Public");
 scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
     .replaceValue("name", name)
     .invoke(UserResource.class);
@@ -190,15 +189,15 @@ scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
 To add members to a multivalued attribute:
 
 ```java
-Email email1 = new Email();
-email1.setType("work");
-email1.setPrimary(false);
-email1.setValue("joe.public@work.com");
+Email email1 = new Email()
+    .setType("work")
+    .setPrimary(false)
+    .setValue("joe.public@work.com");
 
-Email email2 = new Email();
-email2.setType("other");
-email2.setPrimary(false);
-email2.setValue("joe.public@gmail.com");
+Email email2 = new Email()
+    .setType("other")
+    .setPrimary(false)
+    .setValue("joe.public@gmail.com");
 
 scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
     .addValues("emails", email1, email2)
@@ -239,10 +238,10 @@ scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
 A path for a multivalued attribute can even include a filter, which will cause the modification to be applied to the matching member attribute(s):
 
 ```java
-Email newEmail = new Email();
-newEmail.setType("other");
-newEmail.setPrimary(false);
-newEmail.setValue("joe.public@yahoo.com");
+Email newEmail = new Email()
+    .setType("other")
+    .setPrimary(false)
+    .setValue("joe.public@hotmail.com");
 
 Filter filter =
     Filter.hasComplexValue("emails",
