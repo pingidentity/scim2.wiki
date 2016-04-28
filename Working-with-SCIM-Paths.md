@@ -94,7 +94,7 @@ An additional component of the path is a _value filter_. A value filter may be u
 Example with sub-attribute component:
 * `addresses[city ne "Austin"].city` would select two `TextNode`s: `TextNode` "Round Rock" and `TextNode` "Cedar Park".
 ```java
-List<JsonNode> addressesNotAustin1 =
+List<JsonNode> notAustin =
     JsonUtils.findMatchingPaths(
         Path.fromString("addresses[city ne \"Austin\"].city"),
         scimResource.getObjectNode());
@@ -108,7 +108,7 @@ assert(scimResource.getValue("addresses[city ne \"Austin\"]").isArray());
 assert(scimResource.getValue("addresses[city ne \"Austin\"]").size() == 2);
 ```
 
-Notice how the two previous examples differ. We'll discuss that in the **ArrayNode or List<JsonNode>** section.
+Notice how the two previous examples differ. We'll discuss that below in the **ArrayNode or List\<JsonNode>** section.
 
 ### The value sub-attribute
 Simple multivalued attributes, such as "colors" in this example, have a special implicit sub-attribute called "value". This can be used to form value filters that select specific members of a simple multivalued attribute.
@@ -121,7 +121,7 @@ assert(scimResource.getValue("colors[value eq \"green\"]").size() == 1);
 assert(scimResource.getValue("colors[value eq \"green\"]").get(0).textValue().equals("green"));
 ```
 
-You might be wondering why an `ArrayNode` (`[ "green" ]`) is returned instead of a `TextNode` (`"green"`). It may help to consider the previous example using the `addresses[city ne "Austin"]` path. In that case, it should have seemed very intuitive that the path returned an array. Why? Because it matched more than one element. So consider this example:
+You might be wondering why an `ArrayNode` (`[ "green" ]`) is returned instead of a `TextNode` (`"green"`). To see why this is desirable and consistent, it may help to consider the previous example using the `addresses[city ne "Austin"]` path. In that case, it should have seemed very intuitive that the path returned an array. Why? Because it matched more than one element. So consider this example:
 * `colors[value ne "green"]` will select an array with _two_ elements: `[ "red", "blue" ]`
 ```java
 assert(scimResource.getValue("colors[value ne \"green\"]").isArray());
