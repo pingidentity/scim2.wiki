@@ -36,7 +36,8 @@ WebTarget target =
 ScimService scimClient = new ScimService(target);
 ```
 
-`ScimService` supports making all SCIM request types (resource retrieval, searches, resource creation, resource replacement, resource modification, and resource deletion), and it provides a few different ways to do each. This is described below.
+`ScimService` supports making all SCIM request types (resource retrieval, searches, resource creation, resource replacement, resource modification, and resource deletion), and it provides a few different ways to do each. These are described below.
+
 # Resource URIs and resource IDs
 SCIM resources can be identified by either a URI or the combination of a SCIM resource type endpoint and a unique resource identifier.
 
