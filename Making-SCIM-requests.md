@@ -1,6 +1,7 @@
 Requests to a SCIM service provider are made through a `ScimService` instance. The `ScimService` class wraps a [JAX-RS `Client`](https://jersey.java.net/documentation/latest/client.html) instance, providing methods for building and making SCIM requests. 
 
 Responses are deserialized to instances of `GenericScimResource` or instances derived from `BaseScimResource`. See [working with SCIM resources](working-with-scim-resources) for more information.
+
 # ScimService
 A new `ScimService` instance requires a JAX-RS `WebTarget` that specifies the base URI of a SCIM service provider. A `WebTarget` instance is obtained through a JAX-RS `Client` instance. 
 
@@ -37,8 +38,28 @@ ScimService scimClient = new ScimService(target);
 ```
 
 `ScimService` supports making all SCIM request types (resource retrieval, searches, resource creation, resource replacement, resource modification, and resource deletion), and it provides a few different ways to do each. This is described below.
+
+# SCIM service provider metadata
+SCIM service providers advertise provider-specific metadata at three special endpoints; `ScimService` provides accessor methods for these.
+
+| Endpoint | Description | Accessor method(s) |
+| --- | --- | --- |
+| `/ServiceProviderConfig` | Describes the service provider configuration, including whether or not optional aspects of the SCIM standard are supported. | `ScimService.getServiceProviderConfig()` |
+| `/Schemas` | Describes the schemas supported by the service provider. Schemas are named sets of attribute descriptors. | `ScimService.getSchemas()`, `ScimService.getSchema(String)` |
+| `/ResourceTypes` | Describes the resource types supported by the service provider. Resource types represent entities such as users or groups and are composed of one or more schemas. | `ScimService.getSchemas()`, `ScimService.getSchema(String)` |
+
+The following example illustrates calling the `/ServiceProviderConfig` endpoint to determine if the service provider supports partial modifications using PATCH:
+
+```java
+ServiceProviderConfigResource providerConfig =
+    scimClient.getServiceProviderConfig();
+if (providerConfig.getPatch().isSupported()) {
+  // Etc.
+}
+```
+
 # Resource URIs and resource IDs
-SCIM resources can be identified by either a URI or the combination of a SCIM resource type endpoint and a unique resource identifier.
+SCIM resources such as users can be identified by either a URI or the combination of a SCIM resource type endpoint and a unique resource identifier.
 
 A URI could be a SCIM resource's complete absolute URI, such as "https://example.com/scim/v2/Users/2819c223-7f76-453a-919d-413861904646", or it could be relative to the base URI that was specified when creating the `ScimService`, such as "Users/2819c223-7f76-453a-919d-413861904646".
 
@@ -124,7 +145,7 @@ Email newEmail = userResource.getEmails().get(0);
 newEmail.setValue("joe@example.com");
 userResource.setEmails(Collections.singletonList(newEmail));
 
-scimClient.replace(userResource);
+userResource = scimClient.replace(userResource);
 ```
 
 Note that a URI or unique ID did not have to be specified when performing the replace, because that information is already available in the `UserResource` object.
@@ -139,23 +160,27 @@ The following examples of using PATCH are not exhaustive.
 To replace a single-valued attribute:
 
 ```java
-scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+UserResource userResource =
+  scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
     .replaceValue("displayName", "Joe Public")
     .invoke(UserResource.class);
 
 // Or:
-scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+UserResource userResource =
+  scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
     .addOperation(PatchOperation.replace("displayName", "Joe Public"))
     .invoke(UserResource.class);
 
 // Or:
-scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+UserResource userResource =
+  scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
     .addOperation(PatchOperation.replace("displayName",
                                          JsonUtils.valueToNode("Joe Public")))
     .invoke(UserResource.class);
 
 // Or:
-scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+UserResource userResource =
+  scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
     .addOperation(PatchOperation.replace("displayName",
                                          TextNode.valueOf("Joe Public")))
     .invoke(UserResource.class);
@@ -253,7 +278,7 @@ scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
 ```
 
 # Deleting
-Deleting a resource is fairly straightforward. A delete method returns no value.
+Deleting a resource is straightforward. A delete method returns no value.
 
 ```java
 scimClient.delete("Users", "2819c223-7f76-453a-919d-413861904646");
