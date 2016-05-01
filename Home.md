@@ -43,7 +43,7 @@ If you are writing a SCIM 2 client, use the _scim2-sdk-client_ component. This w
 <dependency>
   <groupId>com.unboundid.product.scim2</groupId>
   <artifactId>scim2-sdk-client</artifactId>
-  <version>1.1.34</version>
+  <version>1.1.35</version>
 </dependency>
 ```
 
@@ -53,7 +53,7 @@ If you are writing a SCIM 2 client for UnboundID servers, use the _scim2-ubid-ex
 <dependency>
   <groupId>com.unboundid.product.scim2</groupId>
   <artifactId>scim2-ubid-extensions</artifactId>
-  <version>1.1.34</version>
+  <version>1.1.35</version>
 </dependency>
 ```
 
