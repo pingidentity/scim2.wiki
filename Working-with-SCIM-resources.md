@@ -71,13 +71,25 @@ public class UserResource extends BaseScimResource
 
 ## Obtaining extension attributes
 
-A caller needing to retrieve extension schema attributes would need to call `getSchemaValues(Path)`. This method returns a `List<JsonNode>` object, which would then need to be converted to the appropriate extension schema class using `JsonUtils.nodeToValue(JsonNode, Class)`. It's a good idea to provide a convenience method in your POJO so that your callers don't need to do this themselves.
+A caller needing to retrieve extension schema attributes would need to call `getExtensionValues(Path)`. This method returns a `List<JsonNode>` object, which then needs to be converted to the appropriate extension schema class using `JsonUtils.nodeToValue(JsonNode, Class)`. It's a good idea to provide a convenience method in your POJO so that your callers don't need to do this themselves.
 
 ```java
+// Get all attributes for a particular extension schema
+// (Note that this example omits a null check)
 EnterpriseUserExtension enterpriseUserExtension =
     JsonUtils.nodeToValue(userResource.getExtensionValues(
         Path.root(EnterpriseUserExtension.class)).get(0),
         EnterpriseUserExtension.class);
+// Get an attribute
+String originalDepartment = enterpriseExtension.getDepartment();
+
+// Update an extension attribute
+enterpriseUserExtension.setDepartment("R&D");
+scimUser.replaceExtensionValue(
+  Path.root(EnterpriseUserExtension.class),
+  JsonUtils.valueToNode(enterpriseUserExtension)
+);
+scimClient.replace(scimUser);
 ```
 
 # Using Jackson: GenericScimResource
