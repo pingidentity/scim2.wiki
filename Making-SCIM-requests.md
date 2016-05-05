@@ -37,6 +37,31 @@ WebTarget target =
 ScimService scimClient = new ScimService(target);
 ```
 
+Following the same pattern, the following example adds a query parameter to each request by defining a `ClientRequestFilter` that modifies the URI in the `ClientRequestContext`:
+
+```java
+ClientConfig config = new ClientConfig();
+config.register(
+    new ClientRequestFilter()
+    {
+      public void filter(ClientRequestContext requestContext)
+          throws IOException
+      {
+        URI uri = requestContext.getUri();
+        UriBuilder uriBuilder =
+            UriBuilder.fromUri(uri)
+                .queryParam("location", "us-east");
+        requestContext.setUri(uriBuilder.build());
+      }
+    }
+);
+
+Client restClient = ClientBuilder.newClient(config);
+WebTarget target =
+    restClient.target(new URI("https://example.com/scim/v2"));
+ScimService scimClient = new ScimService(target);
+```
+
 `ScimService` supports making all SCIM request types (resource retrieval, searches, resource creation, resource replacement, resource modification, and resource deletion), and it provides a few different ways to do each. This is described below.
 
 # SCIM service provider metadata
