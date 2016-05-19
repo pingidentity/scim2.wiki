@@ -115,3 +115,19 @@ gsr.replaceValue("userName", "newUsername");
 ObjectNode objectNode = gsr.getObjectNode();
 userResource = JsonUtils.nodeToValue(objectNode, UserResource.class);
 ```
+
+# Choosing between BaseScimResource and GenericScimResource
+It's likely that in most cases, it will be worth the trouble to create model classes for your SCIM resource types that are derived from `BaseScimResource`. POJOs tend to be comprised of familiar Java types and constructs such as Strings and Collections (or other POJOs); they're therefore easy to use. `GenericScimResource` offers a tremendous amount of flexibility, but may be too advanced for everyday use by some developers. To summarize earlier points:
+
+| You have this use case | Then use this class |
+| --- | --- |
+| You know the SCIM schema in advance, and it is unlikely to change often. | A custom POJO derived from `BaseScimResource` |
+| You have no need to manipulate SCIM resources as JSON objects. | A custom POJO derived from `BaseScimResource` |
+| You do not know the SCIM schema in advance, or it is subject to frequent change. | `GenericScimResource` |
+| You prefer to work with a Jackson-based API. | `GenericScimResource` |
+| You are implementing a SCIM service provider that supports extensible resource types. | `GenericScimResource` |
+
+Some grey areas:
+
+* You already have a set of bean classes that model your domain objects. In this case, you may or may not be able to retrofit your existing classes to derive from `BaseScimResource`. You may at least be able to implement the `ScimResource` interface.
+* You have what ought to be a suitable set of model classes, but the actual resources returned by your SCIM service provider differ in some way. For example, you might be working with a service provider that ostensibly supports the RFC 7643 "urn:ietf:params:scim:schemas:core:2.0:User" schema but which adds non-standard attributes to the core schema. Unfortunately, the `UserResource` model class will not work in this case. One option would be to create a new class that extends `UserResource` and adds the non-standard attributes as fields. Another option would be to go ahead and use `GenericScimResource`.
