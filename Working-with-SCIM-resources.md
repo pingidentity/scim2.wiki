@@ -71,7 +71,7 @@ public class UserResource extends BaseScimResource
 
 ## Obtaining extension attributes
 
-A caller needing to retrieve extension schema attributes would need to call `getExtensionValues(Path)`. This method returns a `List<JsonNode>` object, which then needs to be converted to the appropriate extension schema class using `JsonUtils.nodeToValue(JsonNode, Class)`. It's a good idea to provide a convenience method in your POJO so that your callers don't need to do this themselves.
+A caller needing to retrieve extension schema attributes should call `getExtensionValues(Path)`. This method returns a `List<JsonNode>` object, which can then be converted to the appropriate extension schema class using `JsonUtils.nodeToValue(JsonNode, Class)`. It's a good idea to provide a convenience method in your POJO so that your callers don't need to do this themselves.
 
 ```java
 // Get all attributes for a particular extension schema
@@ -91,6 +91,8 @@ scimUser.replaceExtensionValue(
 );
 scimClient.replace(scimUser);
 ```
+
+It may help to understand that `BaseScimResource` has a setter method annotated with [`@JsonAnySetter`](http://fasterxml.github.io/jackson-annotations/javadoc/2.6/com/fasterxml/jackson/annotation/JsonAnySetter.html); this populates the data structure that is manipulated by `getExtensionValues(Path)` and `replaceExtensionValue(…)`. This setter collects any attributes that aren't defined as fields of the POJO as long as they are part of an extension schema. This means that you aren't actually required to provide POJOs corresponding to extension schemas if you don't want to; if you're comfortable working with `JsonNode`s, then you can call `getExtensionValues(Path)` and work with the return value without converting it.
 
 # Using Jackson: GenericScimResource
 If you cannot provide classes representing your SCIM resource types in advance, then you can work with a resources using `GenericScimResource`, a concrete implementation of `ScimResource` that exposes attributes as Jackson JSON nodes. It is highly recommended that you familiarize yourself with the Jackson tree API before working with `GenericScimResource`. The [Jackson documentation](https://github.com/FasterXML/jackson-docs) provides good introductory information.
