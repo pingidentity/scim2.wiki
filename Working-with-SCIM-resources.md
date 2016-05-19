@@ -97,12 +97,12 @@ If you cannot provide classes representing your SCIM resource types in advance, 
 
 Most methods in `GenericScimResource` are getters or setters for resource attributes, and all of them take at least one argument, a `Path` object. Paths are used to target an attribute in the resource, such as "userName" or "emails". Be warned that using paths requires knowledge of the SCIM resource's JSON structure and an understanding of the type of `JsonNode` that will be returned; paths may target leaf nodes or container nodes, which may produce unexpected behavior. See [Working with SCIM Paths](Working-with-SCIM-Paths).
 
-Setter methods take a value to set, which will either be an object representing a SCIM primitive type (e.g., String, Boolean, Date, URI, etc.) or a Jackson `JsonNode`. If you the value that you have is some other type of object, if it is serializable, then you should be able to convert it to a `JsonNode` using `JsonUtils.valueToNode(…)`.
+Setter methods take a value to set, which will either be an object representing a SCIM primitive type (e.g., String, Boolean, Date, URI, etc.) or a Jackson `JsonNode`. If the value that you have is some other type of object, as long as it's serializable, you should be able to convert it to a `JsonNode` using `JsonUtils.valueToNode(…)`.
 
 Accessor methods often return an instance of `JsonNode`. To convert the `JsonNode` to some other object type, you can call `JsonUtils.nodeToValue(…)`.
 
 # Converting between BaseScimResources and GenericScimResources
-If you have an object derived from `BaseScimResource`, you can always convert it into an instance of `GenericScimResource`, and vice versa.
+If you have an object derived from `BaseScimResource`, you can always convert it into an instance of `GenericScimResource`, and vice versa. 
 
 ```java
 ScimService scimClient = …
