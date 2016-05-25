@@ -442,4 +442,4 @@ scimClient.retrieveRequest("Users", "2819c223-7f76-453a-919d-413861904646")
   .invoke(GenericScimResource.class);
 ```
 
-Note that some attributes are _always_ returned. This is determined by the schema and therefore varies, but you should at least expect the _id_ and _meta_ attributes to always be present.
+Note that some attributes are _always_ returned. This is determined by the schema and therefore varies, but you should at least expect the _id_ attribute to always be present.
