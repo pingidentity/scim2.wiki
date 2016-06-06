@@ -47,7 +47,7 @@ If you are writing a SCIM 2 client, use the _scim2-sdk-client_ component. This w
 </dependency>
 ```
 
-If you are writing a SCIM 2 client for UnboundID servers, use the _scim2-ubid-extensions_ component. This will include the _scim2-sdk-client_ and _scim2-sdk-common_ components as transitive dependencies.
+If you are writing a SCIM 2 client for UnboundID servers, use the _scim2-ubid-extensions_ component. This will include the _scim2-sdk-client_ and _scim2-sdk-common_ components as transitive dependencies. Note that _scim2-ubid-extensions_ is considered **experimental** and is subject to change.
 
 ```xml
 <dependency>
