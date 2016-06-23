@@ -58,6 +58,3 @@ If you are writing a SCIM 2 client for UnboundID servers, use the _scim2-ubid-ex
 ```
 
 You may also download SCIM 2 SDK builds from the [Releases](https://github.com/UnboundID/scim2/releases) page.
-
-## License
-The SCIM 2 SDK is LGPL-licensed. See the [LICENSE](https://github.com/UnboundID/scim2/blob/master/LICENSE) file for more info.
