@@ -43,7 +43,7 @@ If you are writing a SCIM 2 client, use the _scim2-sdk-client_ component. This w
 <dependency>
   <groupId>com.unboundid.product.scim2</groupId>
   <artifactId>scim2-sdk-client</artifactId>
-  <version>1.1.35</version>
+  <version>VERSION</version>
 </dependency>
 ```
 
@@ -53,8 +53,10 @@ If you are writing a SCIM 2 client for UnboundID servers, use the _scim2-ubid-ex
 <dependency>
   <groupId>com.unboundid.product.scim2</groupId>
   <artifactId>scim2-ubid-extensions</artifactId>
-  <version>1.1.35</version>
+  <version>VERSION</version>
 </dependency>
 ```
+
+See the [parent POM](https://github.com/UnboundID/scim2/blob/master/pom.xml) for the latest VERSION.
 
 You may also download SCIM 2 SDK builds from the [Releases](https://github.com/UnboundID/scim2/releases) page.
