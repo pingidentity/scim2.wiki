@@ -139,7 +139,7 @@ assert(Iterables.all(
 ));
 ```
 
-## ArrayNode or List\<JsonNode>???
+## Selecting multiple nodes: ArrayNode vs. List\<JsonNode>
 
 The methods `GenericScimResource.getValue(String)` and `GenericScimResource.getValue(Path)` have a behavior that is convenient but which may take you by surprise: They return **exactly one** `JsonNode` for the given path, the first matching node. That might be a `TextNode`, a `BooleanNode`, an `ArrayNode`, and so on. It might even be a `NullNode`.
 
