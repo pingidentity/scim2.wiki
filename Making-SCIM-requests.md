@@ -9,7 +9,7 @@ A new `ScimService` instance requires a JAX-RS `WebTarget` that specifies the ba
 Client restClient = ClientBuilder.newClient();
 WebTarget target =
     restClient.target(new URI("https://example.com/scim/v2"));
-ScimService scimClient = new ScimService(target);
+ScimService scimService = new ScimService(target);
 ```
 
 Note that the details of creating a JAX-RS `Client` will vary depending on your needs. For example, your client will probably need to provide credentials to authenticate itself to the SCIM service provider. Here's a simplified example that creates a JAX-RS `Client` that is backed by Apache HttpClient and that sends a bearer token header with each request:
@@ -34,7 +34,7 @@ config.register(
 Client restClient = ClientBuilder.newClient(config);
 WebTarget target =
     restClient.target(new URI("https://example.com/scim/v2"));
-ScimService scimClient = new ScimService(target);
+ScimService scimService = new ScimService(target);
 ```
 
 Following the same pattern, the following example adds a query parameter to each request by defining a `ClientRequestFilter` that modifies the URI in the `ClientRequestContext`:
@@ -59,7 +59,7 @@ config.register(
 Client restClient = ClientBuilder.newClient(config);
 WebTarget target =
     restClient.target(new URI("https://example.com/scim/v2"));
-ScimService scimClient = new ScimService(target);
+ScimService scimService = new ScimService(target);
 ```
 
 `ScimService` supports making all SCIM request types (resource retrieval, searches, resource creation, resource replacement, resource modification, and resource deletion), and it provides a few different ways to do each. These are described below.
@@ -77,7 +77,7 @@ The following example illustrates calling the `/ServiceProviderConfig` endpoint 
 
 ```java
 ServiceProviderConfigResource providerConfig =
-    scimClient.getServiceProviderConfig();
+    scimService.getServiceProviderConfig();
 if (providerConfig.getPatch().isSupported()) {
   // Etc.
 }
@@ -108,18 +108,18 @@ To retrieve a resource by URI:
 ```java
 URI uri = new URI("Users/2819c223-7f76-453a-919d-413861904646");
 GenericScimResource scimUser =
-  scimClient.retrieve(uri, GenericScimResource.class);
+  scimService.retrieve(uri, GenericScimResource.class);
   
 // Or, using the Me endpoint:
 GenericScimResource scimUser =
-  scimClient.retrieve(ScimService.ME_URI, GenericScimResource.class);
+  scimService.retrieve(ScimService.ME_URI, GenericScimResource.class);
 ```
 
 To retrieve a resource by resource type and unique ID:
 
 ```java
 GenericScimResource scimUser =
-  scimClient.retrieve("Users", "2819c223-7f76-453a-919d-413861904646", 
+  scimService.retrieve("Users", "2819c223-7f76-453a-919d-413861904646", 
   GenericScimResource.class);
 ```
 
@@ -127,7 +127,7 @@ You can also call the `retrieveRequest(…)` method to obtain a `ResourceRequest
 
 ```java
 GenericScimResource scimUser =
-  scimClient.retrieveRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+  scimService.retrieveRequest("Users", "2819c223-7f76-453a-919d-413861904646")
   .header("X-Custom-Header", "custom-header-value")
   .invoke(GenericScimResource.class);
 ```
@@ -153,7 +153,7 @@ Email email = new Email()
     .setValue("joe.public@example.com");
 userResource.setEmails(Collections.singletonList(email));
 
-userResource = scimClient.create("Users", userResource);
+userResource = scimService.create("Users", userResource);
 ```
     
 # Replacing with PUT
@@ -163,14 +163,14 @@ The following example retrieves a resource, performs an in-memory modification, 
 
 ```java
 UserResource userResource = 
-    scimClient.retrieve("Users", "2819c223-7f76-453a-919d-413861904646", 
+    scimService.retrieve("Users", "2819c223-7f76-453a-919d-413861904646", 
     UserResource.class);
     
 Email newEmail = userResource.getEmails().get(0);
 newEmail.setValue("joe@example.com");
 userResource.setEmails(Collections.singletonList(newEmail));
 
-userResource = scimClient.replace(userResource);
+userResource = scimService.replace(userResource);
 ```
 
 Note that a URI or unique ID did not have to be specified when performing the replace, because that information is already available in the `UserResource` object.
@@ -186,26 +186,26 @@ To replace a single-valued attribute:
 
 ```java
 UserResource userResource =
-  scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+  scimService.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
     .replaceValue("displayName", "Joe Public")
     .invoke(UserResource.class);
 
 // Or:
 UserResource userResource =
-  scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+  scimService.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
     .addOperation(PatchOperation.replace("displayName", "Joe Public"))
     .invoke(UserResource.class);
 
 // Or:
 UserResource userResource =
-  scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+  scimService.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
     .addOperation(PatchOperation.replace("displayName",
                                          JsonUtils.valueToNode("Joe Public")))
     .invoke(UserResource.class);
 
 // Or:
 UserResource userResource =
-  scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+  scimService.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
     .addOperation(PatchOperation.replace("displayName",
                                          TextNode.valueOf("Joe Public")))
     .invoke(UserResource.class);
@@ -217,12 +217,12 @@ To replace a single-valued complex attribute:
 Name name = new Name()
     .setGivenName("Joseph")
     .setFamilyName("Public");
-scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+scimService.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
     .replaceValue("name", name)
     .invoke(UserResource.class);
 
 // Or:
-scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+scimService.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
     .addOperation(PatchOperation.replace(Path.fromString("name"),
                                          JsonUtils.valueToNode(name)))
     .invoke(UserResource.class);
@@ -231,7 +231,7 @@ scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
 To replace a sub-attribute:
 
 ```java
-scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+scimService.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
     .replaceValue("name.givenName", "Joe")
     .invoke(UserResource.class);
 ```
@@ -249,14 +249,14 @@ Email email2 = new Email()
     .setPrimary(false)
     .setValue("joe.public@gmail.com");
 
-scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+scimService.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
     .addValues("emails", email1, email2)
     .invoke(UserResource.class);
 
 // Or:
 List<Email> emails = 
   new ArrayList<Email>(Arrays.asList(email1, email2));
-scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+scimService.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
     .addOperation(PatchOperation.add(Path.fromString("emails"),
                                      JsonUtils.valueToNode(emails)))
     .invoke(UserResource.class);
@@ -266,12 +266,12 @@ To remove an attribute:
 
 ```java
 // Single-valued attribute
-scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+scimService.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
     .removeValues("displayName")
     .invoke(UserResource.class);
 
 // Multivalued attribute; removes all members
-scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+scimService.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
     .removeValues("emails")
     .invoke(UserResource.class);
 ```
@@ -279,7 +279,7 @@ scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
 Multiple operations may be provided in a single PATCH request:
 
 ```java
-scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+scimService.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
     .replaceValue("displayName", "Joe Public")
     .replaceValue("active", false)
     .invoke(UserResource.class);
@@ -297,7 +297,7 @@ Filter filter =
     Filter.hasComplexValue("emails",
                            Filter.eq("value", "joe.public@hotmail.com"));
 // If path doesn't match, a BadRequestException will be thrown
-scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+scimService.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
     .replaceValue(filter.toString(), newEmail)
     .invoke(UserResource.class);
 ```
@@ -306,19 +306,19 @@ scimClient.modifyRequest("Users", "2819c223-7f76-453a-919d-413861904646")
 Deleting a resource is straightforward. A delete method returns no value.
 
 ```java
-scimClient.delete("Users", "2819c223-7f76-453a-919d-413861904646");
+scimService.delete("Users", "2819c223-7f76-453a-919d-413861904646");
 
 // If you have a resource instance
 UserResource userResource =
-    scimClient.retrieve("Users", "2819c223-7f76-453a-919d-413861904646",
+    scimService.retrieve("Users", "2819c223-7f76-453a-919d-413861904646",
                         UserResource.class);
-scimClient.delete(userResource);
+scimService.delete(userResource);
 ```
 
 If you need to customize the request, you can use the `deleteRequest(…)` method to get a `RequestBuilder`, then use its fluent API to adjust the request before calling `invoke()`.
 
 ```java
-scimClient.deleteRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+scimService.deleteRequest("Users", "2819c223-7f76-453a-919d-413861904646")
     .header("X-Custom-Header", "custom-header-value")
     .invoke();
 ```
@@ -331,7 +331,7 @@ A `ListResponse` provides methods for getting the total number of results and pa
 ```java
 Filter filter = Filter.eq("lastName", "Jensen");
 ListResponse<UserResource> searchResponse =
-  scimClient.searchRequest("Users")
+  scimService.searchRequest("Users")
     .filter(filter.toString())
     .invoke(UserResource);
 for (UserResource userResource : searchResponse)
@@ -409,7 +409,7 @@ The client pages through search results by calling the `page(int, int)` method, 
 ```java
 Filter filter = Filter.eq("lastName", "Jensen");
 ListResponse<UserResource> searchResponse =
-  scimClient.searchRequest("Users")
+  scimService.searchRequest("Users")
     .filter(filter.toString())
     // Start at index 1 and return 10 results
     .page(1, 10)
@@ -429,7 +429,7 @@ This is done through the SCIM 2 SDK by calling a request method that returns a `
 For example, the following would retrieve a user with only the _name_ and _emails_ attributes:
 
 ```java
-scimClient.retrieveRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+scimService.retrieveRequest("Users", "2819c223-7f76-453a-919d-413861904646")
   .attributes("name", "emails")
   .invoke(GenericScimResource.class);
 ```
@@ -437,7 +437,7 @@ scimClient.retrieveRequest("Users", "2819c223-7f76-453a-919d-413861904646")
 And the following would a retrieve a user, returning all available attributes except the _name_ and _emails_ attributes:
 
 ```java
-scimClient.retrieveRequest("Users", "2819c223-7f76-453a-919d-413861904646")
+scimService.retrieveRequest("Users", "2819c223-7f76-453a-919d-413861904646")
   .excludedAttributes("name", "emails")
   .invoke(GenericScimResource.class);
 ```
