@@ -16,7 +16,7 @@ Need more reasons?
  
 * Share users, their attributes, and related objects between applications.  With SCIM, there is no need for any application team to have to deal with a set of user data that’s disconnected from the rest. 
 
-* The SDK can be used with JVM languages[https://en.wikipedia.org/wiki/List_of_JVM_languages] other than Java, like Groovy, Scala, JRuby, and Jython.
+* The SDK can be used with [JVM languages](https://en.wikipedia.org/wiki/List_of_JVM_languages) other than Java, like Groovy, Scala, JRuby, and Jython.
 
 * Your application will be able to interact with SCIM implementations from other vendors with minimal changes.  UnboundID is known for having the most spec-compliant and most complete implementation.
 
