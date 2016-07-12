@@ -1,14 +1,24 @@
 # UnboundID SCIM 2 SDK for Java
 
-SCIM 2.0 is an IETF standard that defines an extensible schema mechanism and REST API for managing users or other types of data. The UnboundID SCIM 2 SDK provides a simple yet powerful API for developing SCIM 2 applications and servers with Java or other JVM languages.
+SCIM 2.0 is a cross-vendor RESTful API standard with an extensible schema specifically for handling users (people, customers) and their related identity data.   The standard is flexible; it is also used to handle passwords, credentials, device profiles, shipping addresses, hardware devices, vehicles… and whatever you need to store and retrieve.
+
+The standard itself is overseen by the IETF [RFC 7643, SCIM 2.0 Core Schema](https://tools.ietf.org/html/rfc7643)
+ [RFC 7644, SCIM 2.0 Protocol](https://tools.ietf.org/html/rfc7644).  UnboundID is proud to be a founding and on-going contributor to the development of SCIM, and we’re pleased to make this SDK available to everyone.  There is a growing list of other participating companies and their implementations at [simplecclould.info](https://simplecloud.info) 
 
 ## Why use the UnboundID SCIM 2 SDK?
 
-The SCIM 2 protocol is a resource-based HTTP API, and is therefore reasonably technology-agnostic; it should be possible to interoperate with a SCIM 2 service provider using any programming language or HTTP toolkit. If you're a Java developer, however, the SCIM 2 SDK provides some compelling benefits. For example, it:
+Reason #1: If you are creating applications that interact with the UnboundID Authentication Server or Data Broker, this is the SDK you should use.  
+ 
+Reason #2: If your application creates, provisions, stores or retrieves user data -- consider using this SDK with one of the SCIM-compatible service providers instead of building your own separate user database.   
+ 
+Need more reasons?
+* Don’t waste your coding time – the SDK handles the details of the SCIM HTTP requests, including the intricate PATCH operation.  Instead, use our SDK classes and methods.
+ 
+* Share users, their attributes, and related objects between applications.  With SCIM, there is no need for any application team to have to deal with a set of user data that’s disconnected from the rest. 
 
-* Handles the details of making SCIM requests with a fluent requests API, including SCIM's sometimes intricate PATCH format.
-* Accommodates varying styles for working with the SCIM resources that are returned by SCIM service providers.
-* Provides useful utility methods for selecting data from JSON objects.
+* The SDK can be used with JVM languages[https://en.wikipedia.org/wiki/List_of_JVM_languages] other than Java, like Groovy, Scala, JRuby, and Jython.
+
+* Your application will be able to interact with SCIM implementations from other vendors with minimal changes.  UnboundID is known for having the most spec-compliant and most complete implementation.
 
 ## Documentation
 A SCIM client developer will be concerned with three topics: requests, responses, and attribute paths. These are discussed in the following articles:
@@ -23,11 +33,6 @@ This wiki is intended as a complement to the SCIM 2 SDK Javadocs.
 * [scim2-ubid-extensions](http://www.javadoc.io/doc/com.unboundid.product.scim2/scim2-ubid-extensions)
 * [scim2-sdk-server](http://www.javadoc.io/doc/com.unboundid.product.scim2/scim2-sdk-server)
 * [scim2-sdk-common](http://www.javadoc.io/doc/com.unboundid.product.scim2/scim2-sdk-common)
-
-If you are unfamiliar with SCIM 2.0, you are encouraged to refer to the specifications. They're easy reads.
-
-* [RFC 7643, SCIM 2.0 Core Schema](https://tools.ietf.org/html/rfc7643)
-* [RFC 7644, SCIM 2.0 Protocol](https://tools.ietf.org/html/rfc7644)
 
 ## Prerequisites
 
