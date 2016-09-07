@@ -62,6 +62,6 @@ If you are writing a SCIM 2 client for UnboundID servers, use the _scim2-ubid-ex
 </dependency>
 ```
 
-See the [Maven Central](http://search.maven.org/#artifactdetails%7Ccom.unboundid.product.scim2%7Cscim2-parent%7C1.2.9%7Cpom) for the latest VERSION.
+See [Maven Central](http://search.maven.org/#artifactdetails%7Ccom.unboundid.product.scim2%7Cscim2-parent%7C1.2.9%7Cpom) for the latest VERSION.
 
 You may also download SCIM 2 SDK builds from the [Releases](https://github.com/UnboundID/scim2/releases) page.
