@@ -15,23 +15,13 @@ ScimService scimService = new ScimService(target);
 Note that the details of creating a JAX-RS `Client` will vary depending on your needs. For example, your client will probably need to provide credentials to authenticate itself to the SCIM service provider. Here's a simplified example that creates a JAX-RS `Client` that is backed by Apache HttpClient and that sends a bearer token header with each request:
 
 ```java
+// Additional dependencies: org.glassfish.jersey.security:oauth2-client 
+// and org.glassfish.jersey.connectors:jersey-apache-connector
 final String bearerToken = "…";
 ClientConfig config = new ClientConfig();
 ApacheConnectorProvider connectorProvider = new ApacheConnectorProvider();
 config.connectorProvider(connectorProvider);
-config.register(
-    new ClientRequestFilter()
-    {
-      public void filter(ClientRequestContext requestContext)
-          throws IOException
-      {
-        requestContext.getHeaders().add(
-            "Authorization", String.format("Bearer %s", bearerToken));
-      }
-    }
-);
-
-Client restClient = ClientBuilder.newClient(config);
+Client restClient = ClientBuilder.newClient(config).register(OAuth2ClientSupport.feature(bearerToken));
 WebTarget target =
     restClient.target(new URI("https://example.com/scim/v2"));
 ScimService scimService = new ScimService(target);
