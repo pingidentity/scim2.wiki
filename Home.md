@@ -36,7 +36,7 @@ This wiki is intended as a complement to the SCIM 2 SDK Javadocs.
 
 ## Prerequisites
 
-The SCIM 2 SDK requires Java 6 or greater. 
+The SCIM 2 SDK requires Java 7 or greater. 
 
 ## Downloads
 
