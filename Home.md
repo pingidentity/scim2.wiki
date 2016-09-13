@@ -27,12 +27,7 @@ A SCIM client developer will be concerned with three topics: requests, responses
 * [Working with SCIM resources](Working-with-SCIM-resources)
 * [Working with SCIM Paths](Working-with-SCIM-paths)
 
-This wiki is intended as a complement to the SCIM 2 SDK Javadocs.
-
-* [scim2-sdk-client](http://www.javadoc.io/doc/com.unboundid.product.scim2/scim2-sdk-client)
-* [scim2-ubid-extensions](http://www.javadoc.io/doc/com.unboundid.product.scim2/scim2-ubid-extensions)
-* [scim2-sdk-server](http://www.javadoc.io/doc/com.unboundid.product.scim2/scim2-sdk-server)
-* [scim2-sdk-common](http://www.javadoc.io/doc/com.unboundid.product.scim2/scim2-sdk-common)
+See the [SCIM 2 SDK Javadocs](http://www.javadoc.io/doc/com.unboundid.product.scim2/scim2-parent) for a detailed class reference.
 
 ## Prerequisites
 
