@@ -29,6 +29,8 @@ A SCIM client developer will be concerned with three topics: requests, responses
 
 See the [SCIM 2 SDK Javadocs](http://www.javadoc.io/doc/com.unboundid.product.scim2/scim2-parent) for a detailed class reference.
 
+If you're writing client applications for the UnboundID Data Governance Broker, you can find further documentation and examples at [developer.unboundid.com](https://developer.unboundid.com/). 
+
 ## Prerequisites
 
 The SCIM 2 SDK requires Java 7 or greater. 
