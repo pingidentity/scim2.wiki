@@ -59,4 +59,4 @@ If you are writing a SCIM 2 client for UnboundID servers, use the _scim2-ubid-ex
 
 See [Maven Central](http://search.maven.org/#search%7Cga%7C1%7Cscim2-parent) for the latest VERSION.
 
-You may also download SCIM 2 SDK builds from the [Releases](https://github.com/UnboundID/scim2/releases) page.
+You may also download SCIM 2 SDK builds from the [Releases](https://github.com/pingidentity/scim2/releases) page.
