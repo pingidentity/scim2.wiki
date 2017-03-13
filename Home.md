@@ -1,20 +1,20 @@
 # UnboundID SCIM 2 SDK for Java
 
-SCIM 2.0 is a cross-vendor RESTful API standard with an extensible schema specifically for handling users (people, customers) and their related identity data.   The standard is flexible; it is also used to handle passwords, credentials, device profiles, shipping addresses, hardware devices, vehicles… and whatever you need to store and retrieve.
+SCIM 2.0 is a cross-vendor RESTful API standard with an extensible schema specifically for handling users (people, customers) and their related identity data. The standard is flexible; it is also used to handle passwords, credentials, device profiles, shipping addresses, hardware devices, vehicles… whatever you need to store and retrieve.
 
 The standard itself is overseen by the IETF (see [RFC 7643, SCIM 2.0 Core Schema](https://tools.ietf.org/html/rfc7643)
-and [RFC 7644, SCIM 2.0 Protocol](https://tools.ietf.org/html/rfc7644)).  UnboundID is proud to be a founding and on-going contributor to the development of SCIM, and we’re pleased to make this SDK available to everyone.  There is a growing list of other participating companies and their implementations at [simplecloud.info](http://simplecloud.info) 
+and [RFC 7644, SCIM 2.0 Protocol](https://tools.ietf.org/html/rfc7644)).  UnboundID is proud to be a founding and ongoing contributor to the development of SCIM, and we're pleased to make this SDK available to everyone. There is a growing list of other participating companies and their implementations at [simplecloud.info](http://simplecloud.info). 
 
 ## Why use the UnboundID SCIM 2 SDK?
 
-Reason #1: If you are creating applications that interact with the UnboundID Authentication Server or Data Broker, this is the SDK you should use.  
+Reason #1: If you are creating applications that interact with the UnboundID Authentication Server or Data Governance Broker, this is the SDK you should use.  
  
-Reason #2: If your application creates, provisions, stores or retrieves user data -- consider using this SDK with one of the SCIM-compatible service providers instead of building your own separate user database.   
+Reason #2: If your application creates, provisions, stores or retrieves user data — consider using this SDK with one of the SCIM-compatible service providers instead of building your own separate user database.   
  
 Need more reasons?
-* Don’t waste your coding time – the SDK handles the details of the SCIM HTTP requests, including the intricate PATCH operation.  Instead, use our SDK classes and methods.
+* Don’t waste your coding time — the SDK handles the details of the SCIM HTTP requests, including the intricate PATCH operation.  Instead, use our SDK classes and methods.
  
-* Share users, their attributes, and related objects between applications.  With SCIM, there is no need for any application team to have to deal with a set of user data that’s disconnected from the rest. 
+* Share users, their attributes, and related objects between applications. With SCIM, there is no need for any application team to have to deal with a set of user data that’s disconnected from the rest. 
 
 * The SDK can be used with [JVM languages](https://en.wikipedia.org/wiki/List_of_JVM_languages) other than Java, like Groovy, Scala, JRuby, and Jython.
 
