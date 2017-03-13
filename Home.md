@@ -3,7 +3,7 @@
 SCIM 2.0 is a cross-vendor RESTful API standard with an extensible schema specifically for handling users (people, customers) and their related identity data.   The standard is flexible; it is also used to handle passwords, credentials, device profiles, shipping addresses, hardware devices, vehicles… and whatever you need to store and retrieve.
 
 The standard itself is overseen by the IETF (see [RFC 7643, SCIM 2.0 Core Schema](https://tools.ietf.org/html/rfc7643)
-and [RFC 7644, SCIM 2.0 Protocol](https://tools.ietf.org/html/rfc7644)).  UnboundID is proud to be a founding and on-going contributor to the development of SCIM, and we’re pleased to make this SDK available to everyone.  There is a growing list of other participating companies and their implementations at [simplecclould.info](http://simplecloud.info) 
+and [RFC 7644, SCIM 2.0 Protocol](https://tools.ietf.org/html/rfc7644)).  UnboundID is proud to be a founding and on-going contributor to the development of SCIM, and we’re pleased to make this SDK available to everyone.  There is a growing list of other participating companies and their implementations at [simplecloud.info](http://simplecloud.info) 
 
 ## Why use the UnboundID SCIM 2 SDK?
 
