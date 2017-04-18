@@ -433,3 +433,7 @@ scimService.retrieveRequest("Users", "2819c223-7f76-453a-919d-413861904646")
 ```
 
 Note that some attributes are _always_ returned. This is determined by the schema and therefore varies, but you should at least expect the _id_ attribute to always be present.
+
+# Server-side errors
+
+In the event of a server-side error, the SCIM 2 SDK will throw a `ScimServiceException`. This contains an `ErrorResponse` object with the HTTP status code and any available error messages for the failed request. Applications should be prepared to catch and log or present this information, if necessary.
