@@ -1,4 +1,4 @@
-Requests to a SCIM service provider are made through a `ScimService` instance. The `ScimService` class wraps a [JAX-RS `Client`](https://jersey.java.net/documentation/latest/client.html) instance, providing methods for building and making SCIM requests. 
+Requests to a SCIM service provider are made through a `ScimService` instance. The `ScimService` class wraps a [JAX-RS `Client`](https://jersey.github.io/documentation/2.17/client.html) instance, providing methods for building and making SCIM requests. 
 
 Responses are deserialized to instances of `GenericScimResource` or instances derived from `BaseScimResource`. See [working with SCIM resources](working-with-scim-resources) for more information.
 
@@ -12,45 +12,7 @@ WebTarget target =
 ScimService scimService = new ScimService(target);
 ```
 
-Note that the details of creating a JAX-RS `Client` will vary depending on your needs. For example, your client will probably need to provide credentials to authenticate itself to the SCIM service provider. Here's a simplified example that creates a JAX-RS `Client` that is backed by Apache HttpClient and that sends a bearer token header with each request:
-
-```java
-// Additional dependencies: org.glassfish.jersey.security:oauth2-client 
-// and org.glassfish.jersey.connectors:jersey-apache-connector
-final String bearerToken = "…";
-ClientConfig config = new ClientConfig();
-ApacheConnectorProvider connectorProvider = new ApacheConnectorProvider();
-config.connectorProvider(connectorProvider);
-Client restClient = ClientBuilder.newClient(config).register(OAuth2ClientSupport.feature(bearerToken));
-WebTarget target =
-    restClient.target(new URI("https://example.com/scim/v2"));
-ScimService scimService = new ScimService(target);
-```
-
-Following the same pattern, the following example adds a query parameter to each request by defining a `ClientRequestFilter` that modifies the URI in the `ClientRequestContext`:
-
-```java
-ClientConfig config = new ClientConfig();
-config.register(
-    new ClientRequestFilter()
-    {
-      public void filter(ClientRequestContext requestContext)
-          throws IOException
-      {
-        URI uri = requestContext.getUri();
-        UriBuilder uriBuilder =
-            UriBuilder.fromUri(uri)
-                .queryParam("location", "us-east");
-        requestContext.setUri(uriBuilder.build());
-      }
-    }
-);
-
-Client restClient = ClientBuilder.newClient(config);
-WebTarget target =
-    restClient.target(new URI("https://example.com/scim/v2"));
-ScimService scimService = new ScimService(target);
-```
+Note that the details of creating a JAX-RS `Client` will vary depending on your needs. See [JAX-RS client examples](JAX-RS-Client-examples) for examples of JAX-RS `Client` configuration.
 
 `ScimService` supports making all SCIM request types (resource retrieval, searches, resource creation, resource replacement, resource modification, and resource deletion), and it provides a few different ways to do each. These are described below.
 
