@@ -399,3 +399,5 @@ Note that some attributes are _always_ returned. This is determined by the schem
 # Server-side errors
 
 In the event of a server-side error, the SCIM 2 SDK will throw a `ScimServiceException`. This contains an `ErrorResponse` object with the HTTP status code and any available error messages for the failed request. Applications should be prepared to catch and log or present this information, if necessary.
+
+Processing problems with the underlying JAX-RS client or lower-level networking errors such as connection timeouts will result in a `javax.ws.rs.ProcessingException`.
