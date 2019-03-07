@@ -40,7 +40,7 @@ SCIM resources such as users can be identified by either a URI or the combinatio
 
 A URI could be a SCIM resource's complete absolute URI, such as "https://example.com/scim/v2/Users/2819c223-7f76-453a-919d-413861904646", or it could be relative to the base URI that was specified when creating the `ScimService`, such as "Users/2819c223-7f76-453a-919d-413861904646".
 
-If specifying a SCIM resource by ID, then the resource type endpoint and the resource ID is needed. Using the examples above, the resource type endpoint is "Users", and the resource ID is "2819c223-7f76-453a-919d-413861904646".
+If specifying a SCIM resource by ID, then the resource type endpoint and the resource ID are needed. Using the examples above, the resource type endpoint is "Users", and the resource ID is "2819c223-7f76-453a-919d-413861904646".
 
 ## Me
 The `ScimService` class provides a `ME_URI` constant, which can be used in any request method that takes a URI. When used, this specifies the _currently authenticated user_. This is useful when you are authenticated on behalf of a logged-in user, but you don't necessarily know the user's resource type or unique ID in advance.
