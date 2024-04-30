@@ -2,12 +2,16 @@
 
 SCIM 2.0 is a cross-vendor RESTful API standard with an extensible schema specifically for handling users (people, customers) and their related identity data. The standard is flexible; it is also used to handle passwords, credentials, device profiles, shipping addresses, hardware devices, vehicles… whatever you need to store and retrieve.
 
-The standard itself is overseen by the IETF (see [RFC 7643, SCIM 2.0 Core Schema](https://tools.ietf.org/html/rfc7643)
-and [RFC 7644, SCIM 2.0 Protocol](https://tools.ietf.org/html/rfc7644)).  UnboundID (now Ping Identity) is proud to be a founding and ongoing contributor to the development of SCIM, and we're pleased to make this SDK available to everyone. There is a growing list of other participating companies and their implementations at [simplecloud.info](https://simplecloud.info). 
+The standard itself is overseen by the IETF (see [RFC 7643, SCIM 2.0 Core Schema](https://datatracker.ietf.org/doc/html/rfc7643)
+and [RFC 7644, SCIM 2.0 Protocol](https://datatracker.ietf.org/doc/html/rfc7644)).
+UnboundID (now Ping Identity) is proud to be a founding and ongoing contributor to the development of SCIM, and we're pleased to make this SDK available to everyone. There is a growing list of other participating companies and their implementations at [simplecloud.info](https://simplecloud.info). 
 
 ## Why use the UnboundID SCIM 2 SDK?
 
-Reason #1: If you are creating applications that interact with the Ping Identity SCIM servers such as the PingDirectory server, this is the SDK you should use.  
+Reason #1: If you are creating applications that interact with the Ping Identity SCIM services such as the 
+[PingDirectory server](https://www.pingidentity.com/en/platform/capabilities/directory/pingdirectory.html)
+or the [PingOne SCIM API](https://apidocs.pingidentity.com/pingone/platform/v1/api/#scim),
+this is the SDK you should use.  
  
 Reason #2: If your application creates, provisions, stores or retrieves user data — consider using this SDK with one of the SCIM-compatible service providers instead of building your own separate user database.   
  
@@ -31,11 +35,11 @@ See the [SCIM 2 SDK Javadocs](http://www.javadoc.io/doc/com.unboundid.product.sc
 
 ## Prerequisites
 
-The SCIM 2 SDK requires Java 8 or greater. 
+The SCIM 2 SDK requires Java 11 or greater.
 
 ## Downloads
 
-The SCIM 2 SDK is available as a component in Maven Central.
+The SCIM 2 SDK is available as a component in [Maven Central](https://mvnrepository.com/artifact/com.unboundid.product.scim2).
 
 If you are writing a SCIM 2 client, use the _scim2-sdk-client_ component. This will include the _scim2-sdk-common_ component as a transitive dependency.
 
@@ -57,6 +61,6 @@ If you are writing a SCIM 2 client for Ping Identity servers, use the _scim2-ubi
 </dependency>
 ```
 
-See [Maven Central](http://search.maven.org/#search%7Cga%7C1%7Cscim2-parent) for the latest VERSION.
+See [Maven Central](https://mvnrepository.com/artifact/com.unboundid.product.scim2/scim2-parent) for the latest VERSION.
 
 You may also download SCIM 2 SDK builds from the [Releases](https://github.com/pingidentity/scim2/releases) page.
