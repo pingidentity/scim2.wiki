@@ -1,4 +1,4 @@
-This page provides several examples of configuring the JAX-RS `Client` used by the SCIM 2 SDK's `ScimService` class. All examples assume that [Jersey](https://jersey.github.io/documentation/2.17/client.html) is being used.
+This page provides several examples of configuring the JAX-RS `Client` used by the SCIM 2 SDK's `ScimService` class. All examples assume that [Jersey](https://eclipse-ee4j.github.io/jersey.github.io/documentation/latest31x/index.html) is being used.
 
 # Using Apache HttpClient
 
