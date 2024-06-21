@@ -79,6 +79,23 @@ ScimService scimService = new ScimService(target);
 
 For both the default client transport and Apache HttpClient, bearer token authentication is configured using the `OAuth2ClientSupport` class.
 
+NOTE: These examples require the `oauth2-client` dependency. When using this library, be sure to exclude the `jersey-media-json-binding` dependency, as this can result in JSON-B parsing exceptions even though the SCIM SDK does not use JSON-B.
+
+```xml
+<dependency>
+  <groupId>org.glassfish.jersey.security</groupId>
+  <artifactId>oauth2-client</artifactId>
+  <version>${jersey.version}</version>
+  <scope>provided</scope>
+  <exclusions>
+    <exclusion>
+      <groupId>org.glassfish.jersey.media</groupId>
+      <artifactId>jersey-media-json-binding</artifactId>
+    </exclusion>
+  </exclusions>
+</dependency>
+```
+
 ## Default client transport
 
 ```java
