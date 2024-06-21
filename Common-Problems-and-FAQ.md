@@ -15,7 +15,7 @@ If your application is a Spring application, it is strongly encouraged to obtain
 
 &nbsp;
 
-**Background**
+### Background
 
 The UnboundID SCIM2 SDK leverages the [Jackson](https://github.com/FasterXML/jackson) library for converting between raw JSON strings and Plain Old Java Objects (POJOs) that can be leveraged in application code.
 
@@ -54,7 +54,7 @@ final ObjectMapper OBJECT_MAPPER = JsonUtils.createObjectMapper();
 
 &nbsp;
 
-**Object Mappers in Spring applications**
+### Object Mappers in Spring applications
 
 If you are creating a SCIM application in the Spring framework, then you should register the SCIM SDK's object mapper as a Spring Bean. This way, the Controller will leverage the correct configuration when accepting client requests and returning client responses:
 
