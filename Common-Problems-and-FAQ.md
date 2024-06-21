@@ -1,4 +1,4 @@
-This page contains an FAQ that may be referenced for common issues when working with the UnboundID SCIM2 SDK.
+This page contains a "Frequently Asked Questions" section that may be referenced for common issues when working with the UnboundID SCIM2 SDK.
 
 # SCIM resources are converted into invalid JSON
 
