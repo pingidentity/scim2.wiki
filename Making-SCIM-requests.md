@@ -285,7 +285,7 @@ Filter filter = Filter.eq("lastName", "Jensen");
 ListResponse<UserResource> searchResponse =
   scimService.searchRequest("Users")
     .filter(filter.toString())
-    .invoke(UserResource);
+    .invoke(UserResource.class);
 for (UserResource userResource : searchResponse)
 {
   // Etc.
@@ -365,7 +365,7 @@ ListResponse<UserResource> searchResponse =
     .filter(filter.toString())
     // Start at index 1 and return 10 results
     .page(1, 10)
-    .invoke(UserResource);
+    .invoke(UserResource.class);
 // The search response will include up to 10 resources.
 for (UserResource userResource : searchResponse)
 {
