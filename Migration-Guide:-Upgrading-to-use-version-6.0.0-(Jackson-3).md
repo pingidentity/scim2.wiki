@@ -6,7 +6,7 @@ use the SCIM SDK.
 
 # Preqrequisites
 
-To keep migration efforts minimal, it is strongly encouraged to update your application to use
+To keep migration efforts minimal, it is encouraged to update your application to use
 version 5.1.0 first, before trying to upgrade to 6.0.0. After this, migration work that is
 unrelated to Jackson is expected to be low. For a comprehensive overview of what changed in Jackson
 3, see the official
@@ -172,7 +172,8 @@ may affect your application.
 Several `DeserializationFeature` and `SerializationFeature` enum values that existed in Jackson 2
 have been reorganized in Jackson 3. For example, `SerializationFeature.WRITE_DATES_AS_TIMESTAMPS`
 is now `DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS`. If your application configured such features,
- review the Jackson 3 migration guide for the new property names.
+review the [Jackson 3 migration guide](https://github.com/FasterXML/jackson/blob/main/jackson3/MIGRATING_TO_JACKSON_3.md)
+for the new property names.
 
 ## Unknown Fields Are Now Ignored
 
@@ -183,10 +184,10 @@ leaving clients to handle the error. Now, the unknown fields are silently ignore
 
 This behavior is aligned with modern API handling, and provides better resilience for applications
 interacting with external APIs that may add new fields over time. This is still a good default for
-applications that use the SCIM standard's REST API. As an example,
-[RFC 9865](https://datatracker.ietf.org/doc/html/rfc9865) added `previousCursor`
-and `nextCursor` values into `ListResponse` objects. This behavior can cause problems for
-applications that are overly strict about JSON fields it does not recognize.
+applications that use the SCIM standard's REST API, since updates to the standard can result in new
+fields being added. As an example, [RFC 9865](https://datatracker.ietf.org/doc/html/rfc9865) added
+`previousCursor` and `nextCursor` values into `ListResponse` objects. The legacy behavior can cause
+problems for applications that are overly strict about JSON fields it does not recognize.
 
 The UnboundID SCIM SDK has been updated to incorporate this new setting and will no longer throw
 exceptions when extra unknown fields are present in JSON objects.
@@ -196,7 +197,8 @@ exceptions when extra unknown fields are present in JSON objects.
 # Changed Default Behaviors
 
 Some existing SCIM SDK properties that are unrelated to Jackson have been updated as of the 6.0.0
-release.
+release. These are listed for documentation purposes and are not expected to require changes outside
+of accommodating potential test failures.
 
 &nbsp;
 
@@ -210,7 +212,8 @@ alignment in behavior.
 
 With the new behavior, when the SCIM SDK encounters unknown fields, it will ignore them by default
 instead of throwing its own exceptions. In the example below, all fields except for `unknownField`
-will be parsed, since `UserResource` is a subclass of `BaseScimResource`:
+will be parsed, since `UserResource` is a subclass of `BaseScimResource`. Note that the processing
+of schema extension values on a BaseScimResource has always been supported in the SCIM SDK.
 
 ```json
 {
@@ -236,9 +239,9 @@ a value to an incorrect data type, e.g.:
 
 ## DateTimeUtils Now Uses UTC by Default
 
-`DateTimeUtils.USE_GMT_CALENDARS` (added in 5.1.0) is now `false` by default. This behavior should
-not affect JSON serialization or deserialization: it should only affect Java Calendar objects used
-in the code.
+`DateTimeUtils.USE_GMT_CALENDARS` (added in 5.1.0) is now `false` by default. This update does not
+not change the behavior of JSON serialization. It only updates the timzone of some Java Calendar
+objects that are created from a JSON timestamp value.
 
 In previous releases, when ISO 8601 timestamps were converted from JSON into `Calendar` objects, the
 SCIM SDK would set the timezone to `GMT+00:00` if it used the default time zone. This behavior
@@ -270,7 +273,9 @@ application:
 ## PATCH Annotation Removed
 
 The `com.unboundid.scim2.server.PATCH` annotation class has been removed, as it was deprecated in
-5.1.0. Any import statements that use this may use `jakarta.ws.rs.PATCH` instead:
+5.1.0. At the time this class was originally written, JAX-RS did not contain support for a native
+`@PATCH` annotation, but this now exists. Thus, any import statements that use the legacy annotation
+may be updated to use `jakarta.ws.rs.PATCH` instead:
 
 ```java
 // import com.unboundid.scim2.server.PATCH;
