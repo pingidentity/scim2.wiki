@@ -85,13 +85,13 @@ import tools.jackson.databind.node.StringNode;
 As stated above, `com.fasterxml.jackson.databind.node.TextNode` has been renamed to
 `tools.jackson.databind.node.StringNode`. Related API methods have also changed:
 
-| Jackson 2            | Jackson 3            |
-|----------------------|----------------------|
-| `TextNode`           | `StringNode`         |
-| `TextNode.valueOf()` | `StringNode.valueOf` |
-| `node.isTextual()`   | `node.isString()`    |
-| `node.textValue()`   | `node.asString()`    |
-| `node.asText()`      | `node.asString()`    |
+| Jackson 2            | Jackson 3              |
+|----------------------|------------------------|
+| `TextNode`           | `StringNode`           |
+| `TextNode.valueOf()` | `StringNode.valueOf()` |
+| `node.isTextual()`   | `node.isString()`      |
+| `node.textValue()`   | `node.asString()`      |
+| `node.asText()`      | `node.asString()`      |
 
 ## Exceptions Are No Longer Checked
 
@@ -172,15 +172,16 @@ may affect your application.
 Several `DeserializationFeature` and `SerializationFeature` enum values that existed in Jackson 2
 have been reorganized in Jackson 3. For example, `SerializationFeature.WRITE_DATES_AS_TIMESTAMPS`
 is now `DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS`. If your application configured such features,
-review the [Jackson 3 migration guide](https://github.com/FasterXML/jackson/blob/main/jackson3/MIGRATING_TO_JACKSON_3.md)
+review the official [Jackson 3 migration guide](https://github.com/FasterXML/jackson/blob/main/jackson3/MIGRATING_TO_JACKSON_3.md)
 for the new property names.
 
-## Unknown Fields Are Now Ignored
+## Unknown JSON Fields Are Now Ignored
 
 The most consequential property change is to `DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES`,
 which has been set to `false` by default in Jackson 3. Previously, deserializing a JSON object that
 contained unrecognized fields would throw an exception, completely halting request processing and
-leaving clients to handle the error. Now, the unknown fields are silently ignored instead. 
+leaving clients to handle the error. Now, the unknown fields are ignored instead. For an example,
+see the discussion in the [next section](#unknown-fields-are-now-ignored-by-default-on-basescimresource-objects).
 
 This behavior is aligned with modern API handling, and provides better resilience for applications
 interacting with external APIs that may add new fields over time. This is still a good default for
@@ -205,10 +206,10 @@ of accommodating potential test failures.
 ## Unknown Fields Are Now Ignored by Default On BaseScimResource Objects
 
 `BaseScimResource.IGNORE_UNKNOWN_FIELDS` is now `true` by default so that unknown JSON fields on
-BaseScimResources are ignored instead of throwing exceptions. This property lives within the SCIM
-SDK and provides very similar functionality to the Jackson `FAIL_ON_UNKNOWN_PROPERTIES` that is
-referenced above. Since the default behavior in Jackson has changed, this property was updated for
-alignment in behavior.
+BaseScimResources are ignored instead of throwing exceptions. This property provides very similar
+functionality to the Jackson `FAIL_ON_UNKNOWN_PROPERTIES` that is referenced above, and lives
+within the SCIM SDK. Since the default behavior in Jackson has changed, this property was updated
+for alignment in behavior.
 
 With the new behavior, when the SCIM SDK encounters unknown fields, it will ignore them by default
 instead of throwing its own exceptions. In the example below, all fields except for `unknownField`
@@ -240,7 +241,7 @@ a value to an incorrect data type, e.g.:
 ## DateTimeUtils Now Uses UTC by Default
 
 `DateTimeUtils.USE_GMT_CALENDARS` (added in 5.1.0) is now `false` by default. This update does not
-not change the behavior of JSON serialization. It only updates the timzone of some Java Calendar
+not change the behavior of JSON serialization. It only updates the timezone of some Java Calendar
 objects that are created from a JSON timestamp value.
 
 In previous releases, when ISO 8601 timestamps were converted from JSON into `Calendar` objects, the
@@ -254,9 +255,9 @@ values. This can be resolved by updating your tests to use UTC, which is a bette
 
 ## Restoring Previous Behavior
 
-In the interest of better default behavior, it is discouraged to revert the properties to their
-previous behavior, as these are not guaranteed to stay in the SCIM SDK in the long term. However,
-the previous behavior of these properties may be restored by directly updating the values:
+In the interest of better default behavior, reverting the properties to their previous behavior is
+discouraged, as these properties are not guaranteed to stay in the SCIM SDK in the long term.
+However, the previous behavior of these properties may be restored by directly updating the values:
 ```java
 BaseScimResource.IGNORE_UNKNOWN_FIELDS = false;
 ```
