@@ -94,10 +94,9 @@ An additional component of the path is a _value filter_. A value filter may be u
 Example with a sub-attribute component that selects cities not equal to "Austin":
 * `addresses[city ne "Austin"].city` would select two `StringNode`s: `StringNode` "Round Rock" and `StringNode` "Cedar Park".
 ```java
-List<JsonNode> notAustin =
-    JsonUtils.findMatchingPaths(
-        Path.fromString("addresses[city ne \"Austin\"].city"),
-        scimResource.getObjectNode());
+List<JsonNode> notAustin = JsonUtils.findMatchingPaths(
+    Path.fromString("addresses[city ne \"Austin\"].city"),
+    scimResource.getObjectNode());
 assert notAustin.size() == 2;
 ```
 
@@ -163,11 +162,10 @@ Why the difference? The first path targets an entire multivalued attribute, so a
 This is consistent behavior, but it may not be what you want. What if you specifically need to get back all matching nodes, not just the first matching node? In that case, you can call `JsonUtils.findMatchingPaths(…)`, which is intended to handle precisely this case.
 
 ```java
-List<JsonNode> notAustin =
-    JsonUtils.findMatchingPaths(
-        Path.fromString("addresses[city ne \"Austin\"].city"),
-        scimResource.getObjectNode());
-assert notAustin() == 2;
+List<JsonNode> notAustin = JsonUtils.findMatchingPaths(
+    Path.fromString("addresses[city ne \"Austin\"].city"),
+    scimResource.getObjectNode());
+assert notAustin.size() == 2;
 for (JsonNode city : notAustin)
 {
   System.out.println(city);
